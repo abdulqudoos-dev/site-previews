@@ -1,10 +1,10 @@
 # Magnum Banquet Hall
 
-- **Preview link:** https://site-previews-two.vercel.app/magnum-banquet-hall (v3 is live; v4 is committed but not pushed)
+- **Preview link:** https://site-previews-two.vercel.app/magnum-banquet-hall (v4 is live)
 - **Page file:** `public/magnum-banquet-hall/index.html`
 - **Who it's for:** Magnum Banquet Hall, a wedding and event hall on Bostan Khan Road, Chaklala Scheme 3, Rawalpindi. The owner isn't named publicly.
 - **What I'm offering:** a website like this preview, plus claiming and cleaning up their Google listing so the site and their reviews link up
-- **Status:** v3 live; v4 premium redesign committed locally, not pushed, not sent
+- **Status:** v4 premium redesign live, not sent
 
 ## Why this business
 
@@ -32,6 +32,7 @@ Not drafted yet.
 | 2026-12-05 | Redesigned after feedback: their photos, opening doors, short date bar, WhatsApp chat demo, no rating |
 | 2026-12-05 | v3: dropped the pillar photo, aisle-led "why" section, ceiling panorama, tabbed menu card, realistic phone mockup |
 | 2026-12-05 | v3 pushed live |
-| 2026-12-05 | v4 premium redesign from the full brief: ivory, burgundy and gold palette, Bodoni Moda and Jost, new hero, celebration photo tiles, 7-photo gallery with lightbox, date form with WhatsApp preview, map section. Tested at 1440, 1280, 768, 390 and 360px. Not pushed |
+| 2026-12-05 | v4 premium redesign from the full brief: ivory, burgundy and gold palette, Bodoni Moda and Jost, new hero, celebration photo tiles, 7-photo gallery with lightbox, date form with WhatsApp preview, map section. Tested at 1440, 1280, 768, 390 and 360px |
+| 2026-12-05 | v4 pushed live |
 
 Private details (phone numbers, emails, call notes) go in `private/` next to this file. That folder is never committed.
