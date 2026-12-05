@@ -1,0 +1,31 @@
+# Magnum Banquet Hall
+
+- **Preview link:** https://site-previews-two.vercel.app/magnum-banquet-hall (live once pushed)
+- **Page file:** `public/magnum-banquet-hall/index.html`
+- **Who it's for:** Magnum Banquet Hall, a wedding and event hall on Bostan Khan Road, Chaklala Scheme 3, Rawalpindi. The owner isn't named publicly.
+- **What I'm offering:** a website like this preview, plus claiming and cleaning up their Google listing so the site and their reviews link up
+- **Status:** page built, not pushed, not sent
+
+## Why this business
+
+- Rated 4.3 from 132 Google reviews, but there's no website, the Google listing is unclaimed, and the Facebook page has had no posts since 2021.
+- None of the 11 halls and marquees nearby has a working website of its own, so a simple, honest page would put them ahead online.
+
+The lead first came in as "Magnum Hotel". There's no hotel by that name in Scheme 3; this hall is the only Magnum business there. The plan is in `plan.md`, and the sourced research is in `private/`.
+
+## Before sending
+
+- The page's Call and WhatsApp buttons go to the hall's real number from Google, so don't send test messages from it.
+- The menus are samples, and the page says so. Capacity, generator, bridal room, ladies' section and booking terms stay hidden until the owner gives them (`CONFIG` in the page).
+
+## Message
+
+Not drafted yet.
+
+## Log
+
+| Date | What happened |
+|---|---|
+| 2026-12-05 | Researched the hall and the local market, wrote the plan, built the page |
+
+Private details (phone numbers, emails, call notes) go in `private/` next to this file. That folder is never committed.
