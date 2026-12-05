@@ -4,7 +4,7 @@
 - **Page file:** `public/magnum-banquet-hall/index.html`
 - **Who it's for:** Magnum Banquet Hall, a wedding and event hall on Bostan Khan Road, Chaklala Scheme 3, Rawalpindi. The owner isn't named publicly.
 - **What I'm offering:** a website like this preview, plus claiming and cleaning up their Google listing so the site and their reviews link up
-- **Status:** page built, not pushed, not sent
+- **Status:** page redesigned (v2), not pushed, not sent
 
 ## Why this business
 
@@ -16,6 +16,8 @@ The lead first came in as "Magnum Hotel". There's no hotel by that name in Schem
 ## Before sending
 
 - The page's Call and WhatsApp buttons go to the hall's real number from Google, so don't send test messages from it.
+- The page uses five photos from the hall's Google listing, credited on the page as "used for this preview only". Swap them for the owner's own photos before it goes live.
+- The page shows no Google rating (4.3 reads as low). It quotes two real reviews instead.
 - The menus are samples, and the page says so. Capacity, generator, bridal room, ladies' section and booking terms stay hidden until the owner gives them (`CONFIG` in the page).
 
 ## Message
@@ -27,5 +29,6 @@ Not drafted yet.
 | Date | What happened |
 |---|---|
 | 2026-12-05 | Researched the hall and the local market, wrote the plan, built the page |
+| 2026-12-05 | Redesigned after feedback: their photos, opening doors, short date bar, WhatsApp chat demo, no rating |
 
 Private details (phone numbers, emails, call notes) go in `private/` next to this file. That folder is never committed.

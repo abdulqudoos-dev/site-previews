@@ -3,7 +3,18 @@
 - **Link:** `https://site-previews-two.vercel.app/magnum-banquet-hall`
 - **Page file:** `public/magnum-banquet-hall/index.html`
 - **Research behind this plan:** `private/research-hotel.md` and `private/research-market.md`. Both are kept out of git because they contain phone numbers and a name.
-- **Status:** approved 2026-12-05, page built
+- **Status:** approved 2026-12-05, page built, then redesigned the same day after feedback (v2, below)
+
+## v2 changes (5 Dec 2026)
+
+Abdul's feedback on v1: the date card on the right was too long, the page felt generic, the 4.3 rating should go (it reads as low), and it needed their real photos, a mockup simulation, more animation and stronger selling points. What changed:
+
+- **Their photos.** Five photos from the hall's Google listing (hall, ceiling, stage, entrance, front at night), with Abdul's OK. Watermarked photos and ones showing identifiable guests were left out. The gallery credits them: "Photos from Magnum's Google listing, used for this preview only." They are placeholders until the owner sends their own.
+- **No rating anywhere.** The rating, the review count and the "read all reviews" link are gone. The two real review quotes and the review topics stay. Section 3's goal of the owner recognising "its Google rating" no longer applies.
+- **Hero.** A full-bleed photo of the hall replaces the drawn arches. Two lattice doors open on the first visit (once per session, skipped for reduced motion). The tall date card is now a short date bar under the headline.
+- **Mockup simulation.** A phone shows a WhatsApp chat that plays out a booking: the family's message (built from the date bar), the hall's reply, a visit, and the location card. It is labelled "Example chat".
+- **Selling points.** A "Why families book Magnum" section: the hall looks good in photos, it's easy for elders (lift, step-free entrance), it's air-conditioned, guests mention the food, and it's close to Saddar, CMH and Faizabad.
+- Sections 6 and 7 below still describe v1; the page file is the source of truth for v2.
 
 ## 1. What this is and why
 
@@ -64,7 +75,7 @@ The page is a preview Abdul sends to the hall's owner. It shows what their own w
 - **The law, which applies to every hall in Rawalpindi:** wedding functions end by **10 pm** and serve **one-dish** menus under the Punjab Marriage Functions Act 2016. Stated in general terms, with no legal fine print copied.
 - **Unknowns stay hidden until filled in.** Capacity, the ladies' section, generator, bridal room, advance and refund terms, and slot times live in the `CONFIG` block. Anything left empty doesn't appear on the page. This is the same pattern as Clear to Pay.
 - **Menus are shown as samples.** There are three menu cards with prices inside the local band (Rs 1,850 to Rs 2,750 per head + tax). The section carries one clear "Sample menus: prices are placeholders until Magnum shares its rate card" label.
-- **No copied photos or logo.** The hall's look is drawn with CSS and SVG instead (see section 7). Its Google photos are uploaded partly by customers, so the user has to OK using them.
+- **Photos:** v1 used none. v2 uses five from the Google listing with Abdul's OK (see v2 changes). No logo is copied.
 - **Contact:** the hall's number as listed on Google, used for both Call and WhatsApp. Whether it takes WhatsApp needs confirming; that's noted in `private/`.
 
 ## 6. Page sections, top to bottom
