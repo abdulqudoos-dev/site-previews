@@ -30,5 +30,6 @@ Not drafted yet.
 |---|---|
 | 2026-12-05 | Researched the hall and the local market, wrote the plan, built the page |
 | 2026-12-05 | Redesigned after feedback: their photos, opening doors, short date bar, WhatsApp chat demo, no rating |
+| 2026-12-05 | v3: dropped the pillar photo, aisle-led "why" section, ceiling panorama, tabbed menu card, realistic phone mockup |
 
 Private details (phone numbers, emails, call notes) go in `private/` next to this file. That folder is never committed.

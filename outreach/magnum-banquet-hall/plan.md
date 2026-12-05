@@ -14,6 +14,7 @@ Abdul's feedback on v1: the date card on the right was too long, the page felt g
 - **Hero.** A full-bleed photo of the hall replaces the drawn arches. Two lattice doors open on the first visit (once per session, skipped for reduced motion). The tall date card is now a short date bar under the headline.
 - **Mockup simulation.** A phone shows a WhatsApp chat that plays out a booking: the family's message (built from the date bar), the hall's reply, a visit, and the location card. It is labelled "Example chat".
 - **Selling points.** A "Why families book Magnum" section: the hall looks good in photos, it's easy for elders (lift, step-free entrance), it's air-conditioned, guests mention the food, and it's close to Saddar, CMH and Faizabad.
+- **v3, same day:** Abdul flagged the "ceiling" photo (it was mostly a wallpapered pillar from another setup) and asked for less template feel. It's gone. The "why" section now leads with a crop of the aisle and stage from the main hall photo, plus two small tiles (the floral stage, a red-sash chair). A strip of the carved ceiling runs full width and slides sideways as you scroll. The three identical menu cards became one printed menu card with tabs and a running total. The phone is now a realistic device (status bar, chat header with the hall's sign as its picture, map pin and photo messages). Diamond rules under every heading, icon lists and fade-ins on every block were removed.
 - Sections 6 and 7 below still describe v1; the page file is the source of truth for v2.
 
 ## 1. What this is and why

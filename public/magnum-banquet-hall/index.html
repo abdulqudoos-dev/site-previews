@@ -158,10 +158,6 @@ section{padding:clamp(72px, 10vw, 124px) 0}
 .head p{margin-top:16px;color:var(--muted);font-size:1.08rem;max-width:58ch}
 .night{background:var(--night);color:var(--on-night)}
 .night .head p{color:var(--on-night-muted)}
-.rule{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--gold-deep);width:160px}
-.rule::before,.rule::after{content:"";flex:1;border-top:3px double currentColor;opacity:.7}
-.rule svg{width:10px;height:10px}
-.night .rule{color:var(--gold)}
 
 /* functions band */
 .band{background:var(--night);border-top:1px solid rgba(214,166,74,.25)}
@@ -173,17 +169,28 @@ section{padding:clamp(72px, 10vw, 124px) 0}
 .band li .ur{font-size:1.15rem;font-weight:500;color:var(--gold);line-height:1.7}
 
 /* why */
-.why{display:grid;gap:56px;align-items:center}
-@media (min-width:920px){.why{grid-template-columns:.8fr 1.2fr;gap:84px}}
-.arch{position:relative;max-width:420px;margin:0 auto;width:100%;padding:9px;background:var(--card);border:1px solid var(--gold);border-radius:50% 50% 16px 16px / 190px 190px 16px 16px;box-shadow:0 30px 60px rgba(43,26,32,.18)}
-.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 10px 10px / 180px 180px 10px 10px}
-.arch figcaption{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:var(--night);color:var(--gold-hi);font-size:.85rem;padding:7px 16px;border-radius:999px;white-space:nowrap}
-.points{list-style:none;margin:0;padding:0;border-top:3px double rgba(138,100,32,.45)}
-.points li{display:grid;grid-template-columns:42px 1fr;gap:6px 14px;padding:22px 0;border-bottom:1px solid rgba(138,100,32,.22)}
-.points svg{width:30px;height:30px;color:var(--sash);margin-top:3px}
-.points h3{font-size:1.45rem}
-.points p{grid-column:2;color:var(--muted);max-width:54ch}
-.points q{font-family:var(--display);color:var(--ink)}
+.why-sec{overflow:hidden}
+.why{display:grid;gap:64px;align-items:center}
+@media (min-width:940px){.why{grid-template-columns:1.08fr .92fr;gap:clamp(56px, 7vw, 96px)}}
+.why-photos{position:relative;margin:0 0 44px;padding-right:13%}
+.why-photos .main{width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 50%;border-radius:4px;box-shadow:0 44px 80px -34px rgba(43,26,32,.55)}
+.why-photos .tile{position:absolute;margin:0;padding:6px;background:var(--paper);border-radius:4px;box-shadow:0 26px 50px -20px rgba(43,26,32,.55)}
+.why-photos .tile img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.why-photos .t-stage{right:0;top:8%;width:46%;aspect-ratio:4 / 3}
+.why-photos .t-chair{right:5%;bottom:-44px;width:34%;aspect-ratio:4 / 5}
+@media (max-width:939px){.why-photos .t-stage{width:42%}.why-photos .t-chair{width:30%;bottom:-36px}}
+.why-text h2{font-size:clamp(2rem, 4.6vw, 3rem)}
+.why-lead{margin-top:18px;font:400 clamp(1.18rem, 2vw, 1.4rem)/1.5 var(--display);max-width:34ch}
+.reasons{margin:34px 0 0}
+.reasons div{padding:17px 0;border-top:1px solid rgba(138,100,32,.26)}
+.reasons div:last-child{border-bottom:1px solid rgba(138,100,32,.26)}
+.reasons dt{font-weight:600;font-size:1.05rem;color:var(--sash)}
+.reasons dd{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.reasons q{color:var(--ink);font-style:italic}
+
+/* ceiling panorama */
+.ceiling-band{position:relative;height:clamp(110px, 17vw, 230px);overflow:hidden;background:var(--night);border-block:1px solid rgba(214,166,74,.55)}
+.ceiling-band img{position:absolute;top:0;left:0;height:100%;width:118%;max-width:none;object-fit:cover;transform:translate3d(var(--px, 0px),0,0);will-change:transform}
 
 /* gallery */
 .gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px, 42vw, 240px)}
@@ -213,40 +220,68 @@ dialog.lightbox::backdrop{background:rgba(14,6,10,.9)}
 .lb-bar{display:flex;justify-content:center;gap:10px;margin-top:12px}
 .lb-bar button{min-width:48px;min-height:48px;border-radius:999px;border:1px solid rgba(242,212,143,.5);background:rgba(28,14,21,.85);color:var(--gold-hi);font:600 1rem var(--body);cursor:pointer;padding:0 18px}
 
-/* how: phone simulation */
+/* how: a realistic phone playing the booking chat */
+.how-sec{position:relative;isolation:isolate;overflow:hidden}
+.how-sec::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url("/magnum-banquet-hall/img/hall-960.webp") center/cover;filter:blur(30px) saturate(1.1);opacity:.24;transform:scale(1.1)}
+.how-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,14,21,.5),rgba(28,14,21,.93) 62%)}
 .how{display:grid;gap:56px;align-items:center}
-@media (min-width:920px){.how{grid-template-columns:auto 1fr;gap:96px}}
-.phone-col{display:flex;flex-direction:column;align-items:center}
-.phone{position:relative;width:min(318px, 84vw);aspect-ratio:9 / 18.5;border-radius:46px;background:#0c0608;padding:11px;box-shadow:0 0 0 1.5px #4a3540, 0 0 0 7px #170b11, 0 50px 90px rgba(0,0,0,.55)}
-.phone::before{content:"";position:absolute;top:20px;left:50%;width:86px;height:22px;margin-left:-43px;border-radius:20px;background:#0c0608;z-index:3}
-.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#ece2d6}
-.screen::after{content:"";position:absolute;inset:60px 0 52px;opacity:.07;background:var(--jaali) 0 0/44px;pointer-events:none}
-.wa-head{display:flex;align-items:center;gap:10px;padding:46px 14px 10px;background:#0f4a40;color:#fff}
-.wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--night);color:var(--gold);display:grid;place-items:center;font:400 1.1rem var(--display);flex:none;border:1px solid rgba(214,166,74,.5)}
-.wa-head b{display:block;font-size:.92rem;font-weight:600;line-height:1.2}
-.wa-head small{display:block;font-size:.74rem;opacity:.8;min-height:1.1em}
-.chat{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px 10px;overflow:hidden}
-.msg{display:none;max-width:84%;padding:7px 10px 17px;border-radius:10px;font-size:.82rem;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.13);color:#1b1b1b}
-.msg.show{display:block;animation:pop .38s var(--ease)}
+@media (min-width:940px){.how{grid-template-columns:auto 1fr;gap:clamp(64px, 8vw, 112px)}}
+.phone-col{position:relative;display:flex;flex-direction:column;align-items:center}
+.phone-col::before{content:"";position:absolute;top:4%;left:50%;width:130%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,166,74,.26),transparent);z-index:-1;pointer-events:none}
+.phone{position:relative;width:min(300px, 80vw);aspect-ratio:300 / 616;min-height:0;border-radius:54px;padding:11px;
+  background:linear-gradient(150deg,#73676c 0%,#2b2327 13%,#141012 50%,#2b2327 87%,#73676c 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 3px #0a0708, 0 50px 90px -20px rgba(0,0,0,.85), 0 20px 40px -12px rgba(0,0,0,.5)}
+.phone .hw{position:absolute;left:-3px;width:4px;border-radius:2px;background:linear-gradient(90deg,#191315,#62575c)}
+.phone .hw.a{top:98px;height:26px}.phone .hw.v1{top:142px;height:48px}.phone .hw.v2{top:200px;height:48px}
+.phone .hw.p{left:auto;right:-3px;top:162px;height:78px;background:linear-gradient(270deg,#191315,#62575c)}
+.screen{position:relative;height:100%;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;background:#efeae2;color:#111b21;font-family:-apple-system,"SF Pro Text","Segoe UI",var(--body);letter-spacing:-.005em}
+.screen::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 30%)}
+.island{position:absolute;top:10px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#050304;z-index:7}
+.sbar{display:flex;align-items:center;justify-content:space-between;height:46px;padding:5px 22px 0 30px;font-size:.82rem;font-weight:600;background:#f7f5f2}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.sbar svg{height:11px;width:auto;fill:currentColor}
+.wa-head{display:flex;align-items:center;gap:8px;padding:4px 12px 9px 6px;background:#f7f5f2;border-bottom:1px solid #e2dcd3}
+.wa-head svg{width:20px;height:20px;flex:none}
+.wa-head img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.wa-head .who{flex:1;min-width:0}
+.wa-head b{display:block;font-size:.84rem;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-head small{display:block;font-size:.68rem;color:#667781;min-height:1.1em}
+.wa-head .acts{display:flex;gap:14px}
+.chat{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px 13px 8px;overflow:hidden;background:#efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23d9cfc0' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 28c-4-6 4-10 6-4 2-6 10-2 6 4l-6 6z'/%3E%3Ccircle cx='110' cy='22' r='6'/%3E%3Cpath d='M70 70l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M120 95a10 10 0 1 0 8 14 8 8 0 1 1-8-14z'/%3E%3Cpath d='M30 110c6-8 14-8 20 0M34 118h12'/%3E%3Cpath d='M95 135l6-6 6 6-6 6z'/%3E%3C/g%3E%3C/svg%3E") 0 0/150px}
+.chip{align-self:center;background:#fff;color:#54656f;font-size:.64rem;font-weight:500;padding:4px 10px;border-radius:7px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-bottom:2px}
+.msg{display:none;position:relative;max-width:84%;padding:6px 8px 7px 9px;border-radius:8px;font-size:.76rem;line-height:1.36;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.msg.show{display:block;animation:pop .35s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.msg.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
-.msg.in{align-self:flex-start;background:#fff;border-top-left-radius:3px}
-.msg time{position:absolute;right:8px;bottom:3px;font-size:.64rem;color:#6b7378}
-.msg.out time::after{content:" ✓✓";color:#53bdeb}
-.msg .loc{display:flex;gap:8px;align-items:center;margin:-1px -4px 6px;padding:8px;border-radius:8px;background:#f2ede6}
-.msg .loc img{width:52px;height:52px;object-fit:cover;border-radius:6px}
-.msg .loc b{display:block;font-size:.8rem}
-.msg .loc span{font-size:.72rem;color:#55606a}
-.typing{display:none;align-self:flex-start;background:#fff;border-radius:10px;border-top-left-radius:3px;padding:10px 12px;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.13)}
+.msg.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:0}
+.msg.in{align-self:flex-start;background:#fff;border-top-left-radius:0}
+.msg::before{content:"";position:absolute;top:0;border-top:8px solid}
+.msg.out::before{right:-7px;border-top-color:#d9fdd3;border-right:8px solid transparent}
+.msg.in::before{left:-7px;border-top-color:#fff;border-left:8px solid transparent}
+.msg time{float:right;display:inline-flex;align-items:center;gap:3px;margin:7px 0 -5px 10px;font-size:.6rem;line-height:1;color:#667781}
+.msg.out time::after{content:"";width:15px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11'%3E%3Cpath d='M1 6l3 3 6-7M6 9l1 1 7-8' fill='none' stroke='%2353bdeb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.map{position:relative;height:92px;margin:-3px -5px 7px;border-radius:6px;overflow:hidden;background:
+  linear-gradient(28deg,transparent 46%,#fff 46%,#fff 53%,transparent 53%),
+  linear-gradient(-58deg,transparent 47%,#f7d58a 47%,#f7d58a 53%,transparent 53%),
+  linear-gradient(90deg,transparent 72%,#fff 72%,#fff 76%,transparent 76%),
+  linear-gradient(0deg,transparent 30%,#fff 30%,#fff 34%,transparent 34%),#e6e1d6}
+.map svg{position:absolute;left:50%;top:50%;width:24px;height:32px;margin:-30px 0 0 -12px;color:#d93f37;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.loc-t b{display:block;font-size:.76rem}
+.loc-t span{display:block;font-size:.68rem;color:#667781}
+.msg.photo{padding:3px 3px 6px;width:70%}
+.msg.photo img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;object-position:50% 38%;border-radius:6px}
+.msg.photo p{padding:5px 6px 0}
+.typing{display:none;align-self:flex-start;position:relative;background:#fff;border-radius:8px;border-top-left-radius:0;padding:10px 12px;gap:4px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
 .typing.show{display:flex}
 .typing i{width:6px;height:6px;border-radius:50%;background:#9aa3a8;animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.wa-input{position:relative;z-index:1;display:flex;gap:8px;align-items:center;padding:8px 10px 14px}
-.wa-input span{flex:1;background:#fff;border-radius:999px;padding:9px 14px;font-size:.8rem;color:#8a9399}
-.wa-input i{width:36px;height:36px;border-radius:50%;background:#0f8f74;flex:none}
-.phone-note{margin-top:22px;font-size:.88rem;color:var(--on-night-muted);text-align:center}
-.replay{margin-top:6px;background:none;border:0;color:var(--gold-hi);font:600 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.wa-input{display:flex;align-items:center;gap:10px;padding:7px 11px 5px;background:#f7f5f2;color:#3b4a54}
+.wa-input svg{width:21px;height:21px;flex:none}
+.wa-input span{flex:1;background:#fff;border:1px solid #e2dcd3;border-radius:999px;padding:6px 12px;font-size:.74rem;color:#8696a0}
+.home{display:grid;place-items:center;height:22px;background:#f7f5f2}
+.home i{width:108px;height:4px;border-radius:3px;background:#111}
+.phone-note{margin-top:26px;font-size:.88rem;color:var(--on-night-muted);text-align:center}
+.replay{margin-top:4px;background:none;border:0;color:var(--gold-hi);font:600 .95rem var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;padding:24px 0;border-top:1px solid rgba(214,166,74,.22)}
 .steps li:last-child{border-bottom:1px solid rgba(214,166,74,.22)}
@@ -255,30 +290,46 @@ dialog.lightbox::backdrop{background:rgba(14,6,10,.9)}
 .steps p{color:var(--on-night-muted);max-width:50ch}
 .how .btn{margin-top:30px}
 
-/* menus */
-.menus-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:26px}
-.sample-note{border-left:3px solid var(--sash);padding:4px 0 4px 14px;font-size:.98rem;max-width:52ch}
+/* menus: one printed menu card, switched with tabs */
+.menus-grid{display:grid;gap:48px;align-items:start}
+@media (min-width:940px){.menus-grid{grid-template-columns:.9fr 1.1fr;gap:clamp(56px, 7vw, 96px)}}
+.menus-intro h2{font-size:clamp(2rem, 4.6vw, 3rem)}
+.sample-note{margin-top:20px;border-left:3px solid var(--sash);padding:4px 0 4px 14px;font-size:.98rem;max-width:46ch}
 .sample-note strong{color:var(--sash)}
-.slider{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slider{display:flex;align-items:center;gap:14px;margin-top:30px;max-width:420px}
 .slider label{font-weight:600}
 .slider output{font:400 1.6rem var(--display);color:var(--sash);min-width:3.5ch}
-input[type=range]{-webkit-appearance:none;appearance:none;width:min(280px, 62vw);height:44px;background:linear-gradient(90deg,var(--gold) var(--fill,29%),#e0cbbd var(--fill,29%)) center/100% 6px no-repeat;outline:none;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:linear-gradient(90deg,var(--gold) var(--fill,29%),#e0cbbd var(--fill,29%)) center/100% 6px no-repeat;outline:none;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--night);border:3px solid var(--gold);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--night);border:3px solid var(--gold);cursor:pointer}
 input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
-.menus{display:grid;gap:22px}
-@media (min-width:880px){.menus{grid-template-columns:repeat(3,1fr)}}
-.menu{background:var(--card);border:1px solid rgba(138,100,32,.45);box-shadow:inset 0 0 0 6px var(--card), inset 0 0 0 7px rgba(138,100,32,.28);border-radius:6px;padding:34px 28px 28px;text-align:center;display:flex;flex-direction:column}
-.menu h3{font-size:1.6rem}
-.menu .for{color:var(--muted);font-size:.92rem;margin-top:4px}
-.menu .price{margin-top:16px;font:400 2.4rem/1 var(--display);color:var(--sash)}
-.menu .per{color:var(--muted);font-size:.92rem;margin-top:6px}
-.menu ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:3px double rgba(138,100,32,.35);display:grid;gap:9px}
-.menu .est{margin-top:auto;padding-top:22px}
-.menu .est p{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:.98rem}
-.menu .est b{font:400 1.3rem var(--display);color:var(--ink)}
-.menu .ask{display:inline-block;margin-top:12px;font-weight:600;color:var(--sash);text-underline-offset:4px;min-height:44px;line-height:44px}
-.law-line{margin-top:22px;color:var(--muted);font-size:.95rem}
+.total{margin-top:18px;padding:20px 0;border-top:1px solid rgba(138,100,32,.3);border-bottom:1px solid rgba(138,100,32,.3)}
+.total-n{font:400 clamp(2.4rem, 5vw, 3.3rem)/1 var(--display);color:var(--sash)}
+.total-l{margin-top:8px;color:var(--muted)}
+.menus-intro .btn{margin-top:24px}
+.law-line{margin-top:18px;color:var(--muted);font-size:.95rem}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin-bottom:22px;background:var(--paper2);border-radius:14px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:58px;padding:8px 6px;border-radius:10px;transition:background .25s,color .25s}
+.tab b{font:400 1.12rem var(--display);color:var(--ink)}
+.tab span{font-size:.82rem;color:var(--muted)}
+.tab:hover{background:rgba(43,26,32,.06)}
+.tab[aria-selected=true]{background:var(--night)}
+.tab[aria-selected=true] b{color:var(--gold-hi)}
+.tab[aria-selected=true] span{color:var(--on-night-muted)}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card-paper{position:relative;background:var(--card);padding:clamp(36px, 5vw, 54px) clamp(24px, 4vw, 48px);text-align:center;border:1px solid rgba(138,100,32,.55);
+  box-shadow:inset 0 0 0 8px var(--card), inset 0 0 0 9px rgba(138,100,32,.35), 0 34px 60px -34px rgba(43,26,32,.4)}
+.card-paper::before,.card-paper::after{content:"";position:absolute;left:50%;width:12px;height:12px;margin-left:-6px;background:var(--gold);transform:rotate(45deg)}
+.card-paper::before{top:-6px}.card-paper::after{bottom:-6px}
+.mc-title{font:400 clamp(1.9rem, 4vw, 2.4rem)/1.1 var(--display)}
+.mc-for{color:var(--muted);margin-top:6px}
+.mc-items{list-style:none;margin:24px auto 0;padding:0;max-width:320px}
+.mc-items li{font:400 1.12rem/1.4 var(--display);padding:8px 0}
+.mc-items li + li::before{content:"";display:block;width:5px;height:5px;margin:0 auto 12px;background:var(--gold-deep);opacity:.55;transform:rotate(45deg)}
+.mc-price{margin-top:24px;padding-top:20px;border-top:3px double rgba(138,100,32,.35);font:400 1.5rem var(--display);color:var(--sash)}
+.mc-price small{display:block;margin-top:2px;font:400 .9rem var(--body);color:var(--muted)}
+.card-paper.swap{animation:swap .35s var(--ease)}
+@keyframes swap{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* facts + guest words */
 .hall-grid{display:grid;gap:52px}
@@ -288,12 +339,11 @@ input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:6px
 .fact{padding:18px 0;border-bottom:1px solid rgba(214,166,74,.18)}
 .fact dt{font:400 1.25rem var(--display);color:var(--gold-hi)}
 .fact dd{margin:4px 0 0;color:var(--on-night-muted)}
-.words{border:1px solid rgba(214,166,74,.3);border-radius:18px;overflow:hidden;background:var(--night2)}
-.words img{width:100%;height:200px;object-fit:cover;opacity:.88}
+.words{align-self:start;border:1px solid rgba(214,166,74,.3);border-radius:18px;overflow:hidden;background:var(--night2)}
 .words .inner{padding:26px clamp(22px, 3vw, 32px) 30px}
 .words h3{font-size:1.5rem;color:var(--gold-hi)}
 .words blockquote{margin:20px 0 0;padding-left:16px;border-left:2px solid var(--sash)}
-.words blockquote p{font:400 1.2rem/1.45 var(--display);color:var(--on-night)}
+.words blockquote p{font:400 1.32rem/1.45 var(--display);color:var(--on-night)}
 .words cite{display:block;font-style:normal;color:var(--on-night-muted);font-size:.88rem;margin-top:6px}
 .topics{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .topics li{border:1px solid rgba(214,166,74,.35);border-radius:999px;padding:6px 13px;font-size:.9rem}
@@ -346,9 +396,6 @@ footer .mark{font:400 1.6rem var(--display);letter-spacing:.08em;color:var(--gol
 footer a{color:var(--on-night);text-underline-offset:3px}
 footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);padding-top:18px;font-size:.88rem}
 
-/* text blocks rise in as they scroll into view */
-.js .rise{opacity:0;transform:translateY(22px)}
-.rise.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 
 /* sticky bar on phones, shown once the date bar has scrolled away */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,9,16,.96);border-top:1px solid rgba(214,166,74,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transform:translateY(110%);transition:transform .45s var(--ease)}
@@ -362,7 +409,8 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .hero .stage,.js .rise{opacity:1;transform:none}
+  .js .hero .stage{opacity:1;transform:none}
+  .ceiling-band img{transform:none}
   .js .reveal-photo{clip-path:none}
   .js .doors{display:none}
   .msg{display:block}
@@ -376,11 +424,6 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
   <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 7.3 7.3l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-diamond" viewBox="0 0 12 12"><path fill="currentColor" d="M6 0l6 6-6 6-6-6z"/></symbol>
-  <symbol id="i-ceiling" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h24M8 6v3M16 6v5M24 6v3"/><path d="M11 15h10l-2 6h-6z"/><path d="M13 21l-1 4M19 21l1 4M16 21v6"/></g></symbol>
-  <symbol id="i-lift" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M16 4v24M10 13l2.5-3 2.5 3M17 19l2.5 3 2.5-3"/></g></symbol>
-  <symbol id="i-snow" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12"/><path d="M13 6.5l3 2 3-2M13 25.5l3-2 3 2"/></g></symbol>
-  <symbol id="i-road" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 28l4-24M22 28l-4-24M16 8v3M16 15v3M16 22v3"/></g></symbol>
-  <symbol id="i-plate" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="17" r="9"/><circle cx="16" cy="17" r="5"/><path d="M3 9v6a2 2 0 0 0 2 2v9M5 9v4M28 9c-2 0-3 2-3 5s1 3 2 3v9" stroke-linecap="round"/></g></symbol>
 </svg>
 
 <div class="preview">
@@ -432,34 +475,34 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
 </div>
 
 <main>
-  <section id="why">
+  <section class="why-sec" id="why">
     <div class="wrap why">
-      <figure class="arch rise">
-        <img src="/magnum-banquet-hall/img/ceiling.webp" width="760" height="1351" loading="lazy" decoding="async" alt="The carved gold ceiling and pillars inside Magnum Banquet Hall">
-        <figcaption>The ceiling at Magnum</figcaption>
-      </figure>
-      <div>
-        <div class="head rise">
-          <h2>Why families book Magnum</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        </div>
-        <ul class="points">
-          <li class="rise"><svg aria-hidden="true"><use href="#i-ceiling"/></svg><h3>A hall that looks good in every photo</h3><p>Carved gold ceilings, decorated pillars and a long aisle for the entry. One guest put it simply: <q>their interior is captivating.</q></p></li>
-          <li class="rise" style="--d:.08s"><svg aria-hidden="true"><use href="#i-lift"/></svg><h3>Easy for nanis and dadas</h3><p>A lift, a step-free entrance and an accessible washroom, so elders and wheelchairs get in without the stairs.</p></li>
-          <li class="rise" style="--d:.16s"><svg aria-hidden="true"><use href="#i-snow"/></svg><h3>Air-conditioned</h3><p>Guests stay comfortable at a June walima as well as a December barat.</p></li>
-          <li class="rise" style="--d:.24s"><svg aria-hidden="true"><use href="#i-plate"/></svg><h3>Food people mention afterwards</h3><p>Tasty food and caring staff are what reviews bring up most. <q>I had a great tasty lunch in here.</q></p></li>
-          <li class="rise" style="--d:.32s"><svg aria-hidden="true"><use href="#i-road"/></svg><h3>Close to everyone</h3><p>On Bostan Khan Road in Chaklala Scheme 3: about 10 minutes from Saddar, 12 from CMH and 17 from Faizabad.</p></li>
-        </ul>
+      <div class="why-photos">
+        <img class="main reveal-photo" src="/magnum-banquet-hall/img/aisle.webp" width="1100" height="933" loading="lazy" decoding="async" alt="The lit marble aisle in Magnum's main hall, lined with white roses on gold stands and leading to the stage">
+        <figure class="tile t-stage"><img src="/magnum-banquet-hall/img/stage.webp" width="720" height="540" loading="lazy" decoding="async" alt="A stage dressed with pink and white flowers and a sofa for the couple"></figure>
+        <figure class="tile t-chair"><img src="/magnum-banquet-hall/img/detail-chair.webp" width="570" height="710" loading="lazy" decoding="async" alt="White chair covers tied with deep red sashes"></figure>
+      </div>
+      <div class="why-text">
+        <h2>Why families book Magnum</h2>
+        <p class="why-lead">Guests walk in down a lit marble aisle, under a carved gold ceiling, to a stage framed by gold arches.</p>
+        <dl class="reasons">
+          <div><dt>It looks good in every photo</dt><dd>Gold carving on a sky-blue ceiling, white roses along the aisle and chairs tied with red sashes. One guest wrote: <q>their interior is captivating.</q></dd></div>
+          <div><dt>Easy for nanis and dadas</dt><dd>A lift, a step-free entrance and an accessible washroom, so nobody has to manage the stairs.</dd></div>
+          <div><dt>Air-conditioned</dt><dd>Guests stay comfortable at a June walima.</dd></div>
+          <div><dt>Food people mention afterwards</dt><dd>Reviews bring up the food and the staff most. <q>I had a great tasty lunch in here.</q></dd></div>
+          <div><dt>Ten minutes from Saddar</dt><dd>On Bostan Khan Road in Chaklala Scheme 3, about 12 minutes from CMH and 17 from Faizabad.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
+  <div class="ceiling-band" id="band" aria-hidden="true"><img src="/magnum-banquet-hall/img/ceiling-strip.webp" width="1390" height="330" loading="lazy" decoding="async" alt=""></div>
+
   <section id="gallery" style="background:var(--paper2)">
     <div class="wrap">
-      <div class="head rise">
+      <div class="head">
         <h2>Inside the hall</h2>
-        <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        <p>Tap a photo to see it larger.</p>
+                <p>Tap a photo to see it larger.</p>
       </div>
       <div class="gallery" id="gal">
         <figure class="g-hall reveal-photo"><button type="button" data-i="0" data-full="/magnum-banquet-hall/img/hall-1920.webp"><img src="/magnum-banquet-hall/img/hall-960.webp" srcset="/magnum-banquet-hall/img/hall-960.webp 960w, /magnum-banquet-hall/img/hall-1920.webp 1920w" sizes="(min-width:860px) 66vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The main hall set for a wedding, with white chairs and red sashes either side of the aisle"></button><figcaption>The main hall, set for a wedding</figcaption></figure>
@@ -477,36 +520,58 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
     <div class="lb-bar"><button type="button" id="lb-prev" aria-label="Previous photo">Back</button><button type="button" id="lb-close">Close</button><button type="button" id="lb-next" aria-label="Next photo">Next</button></div>
   </dialog>
 
-  <section class="night" id="how">
+  <section class="night how-sec" id="how">
     <div class="wrap how">
       <div class="phone-col">
-        <div class="phone" id="phone">
-          <div class="screen">
-            <div class="wa-head"><span class="av">M</span><div><b>Magnum Banquet Hall</b><small id="wa-status">online</small></div></div>
+        <div class="phone" id="phone" role="img" aria-label="A phone showing an example WhatsApp chat: a family asks if their date is free, the hall says yes, the family agrees to visit, and the hall sends its location and a photo of its front.">
+          <span class="hw a"></span><span class="hw v1"></span><span class="hw v2"></span><span class="hw p"></span>
+          <div class="screen" aria-hidden="true">
+            <span class="island"></span>
+            <div class="sbar"><span>9:41</span><span class="ic">
+              <svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+              <svg viewBox="0 0 16 11"><path d="M8 10.6l2.3-2.7a3.3 3.3 0 0 0-4.6 0zM3.5 5.9a6.5 6.5 0 0 1 9 0l1.5-1.7a8.8 8.8 0 0 0-12 0zM.6 2.8a10.8 10.8 0 0 1 14.8 0L16 2.1A11.9 11.9 0 0 0 0 2.1z"/></svg>
+              <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg>
+            </span></div>
+            <div class="wa-head">
+              <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <img src="/magnum-banquet-hall/img/avatar.webp" width="160" height="160" alt="" loading="lazy">
+              <div class="who"><b>Magnum Banquet Hall</b><small id="wa-status">online</small></div>
+              <div class="acts">
+                <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg><use href="#i-call"/></svg>
+              </div>
+            </div>
             <div class="chat" id="chat">
+              <span class="chip">Today</span>
               <div class="msg out" id="m1"><span id="m1-text"></span><time>11:02</time></div>
               <div class="typing" id="t1"><i></i><i></i><i></i></div>
               <div class="msg in" id="m2"><span id="m2-text"></span><time>11:04</time></div>
               <div class="msg out" id="m3">Yes, we'll come on Sunday evening with my parents.<time>11:05</time></div>
               <div class="typing" id="t2"><i></i><i></i><i></i></div>
-              <div class="msg in" id="m4"><div class="loc"><img src="/magnum-banquet-hall/img/front-night.webp" alt="" loading="lazy" width="52" height="52"><div><b>Magnum Banquet Hall</b><span>Bostan Khan Road, Scheme 3</span></div></div>Here's our location. Look for the lit-up MAGNUM sign.<time>11:06</time></div>
+              <div class="msg in" id="m4"><div class="map"><svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33s11-11.5 11-20A11 11 0 0 0 2 13c0 8.5 11 20 11 20z" fill="currentColor"/><circle cx="13" cy="13" r="4.2" fill="#fff"/></svg></div><div class="loc-t"><b>Magnum Banquet Hall</b><span>Bostan Khan Road, Chaklala Scheme 3</span></div><time>11:06</time></div>
+              <div class="msg in photo" id="m5"><img src="/magnum-banquet-hall/img/front-night.webp" width="720" height="1600" alt="" loading="lazy"><p>Look for the red MAGNUM sign.<time>11:06</time></p></div>
             </div>
-            <div class="wa-input" aria-hidden="true"><span>Message</span><i></i></div>
+            <div class="wa-input">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Message</span>
+              <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div class="home"><i></i></div>
           </div>
         </div>
         <p class="phone-note">Example chat showing how a booking starts.</p>
         <button class="replay" type="button" id="replay">Play it again</button>
       </div>
       <div>
-        <div class="head rise">
+        <div class="head">
           <h2>Booking starts with one WhatsApp message</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-          <p>No calling around to find out if your date is free. Pick it at the top of the page and the message is written for you.</p>
+                    <p>No calling around to find out if your date is free. Pick it at the top of the page and the message is written for you.</p>
         </div>
         <ol class="steps">
-          <li class="rise"><h3>Send your date</h3><p>Date, lunch or dinner, the function and roughly how many guests.</p></li>
-          <li class="rise" style="--d:.08s"><h3>Visit with your family</h3><p>See the hall, the stage and the seating before you decide.</p></li>
-          <li class="rise" style="--d:.16s"><h3>Pay the advance</h3><p>Your date is held for you once the advance is paid.</p></li>
+          <li><h3>Send your date</h3><p>Date, lunch or dinner, the function and roughly how many guests.</p></li>
+          <li><h3>Visit with your family</h3><p>See the hall, the stage and the seating before you decide.</p></li>
+          <li><h3>Pay the advance</h3><p>Your date is held for you once the advance is paid.</p></li>
         </ol>
         <a class="btn btn-gold" href="#top" id="toBar"><svg><use href="#i-wa"/></svg>Write my message</a>
       </div>
@@ -514,37 +579,37 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
   </section>
 
   <section id="menus">
-    <div class="wrap">
-      <div class="head rise">
+    <div class="wrap menus-grid">
+      <div class="menus-intro">
         <h2>Menus and what a function costs</h2>
-        <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        <p>Move the slider to your guest count and each menu shows a rough total.</p>
-      </div>
-      <div class="menus-bar">
         <p class="sample-note"><strong>Sample menus.</strong> Magnum's real menus and per-head prices go here once they share their rate card.</p>
         <div class="slider">
           <label for="guestRange">Guests</label>
           <input type="range" id="guestRange" min="100" max="800" step="25" value="300">
           <output id="guestOut" for="guestRange">300</output>
         </div>
+        <div class="total"><p class="total-n" id="total"></p><p class="total-l">for <span id="tGuests">300</span> guests on the <span id="tMenu"></span> menu, plus tax</p></div>
+        <a class="btn btn-ink" id="askMenu" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Ask about this menu</a>
+        <p class="law-line">Wedding menus are one-dish menus, as Punjab law requires.</p>
       </div>
-      <div class="menus" id="menuList"></div>
-      <p class="law-line">Wedding menus are one-dish menus, as Punjab law requires.</p>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Sample menus" id="tabs"></div>
+        <div class="card-paper" role="tabpanel" id="menuPanel"></div>
+      </div>
     </div>
   </section>
 
   <section class="night" id="hall">
     <div class="wrap hall-grid">
       <div>
-        <div class="head rise">
+        <div class="head">
           <h2>What the hall has</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        </div>
+                  </div>
         <dl class="facts">
           <div class="fact" data-needs="capacity"><dt>Capacity</dt><dd data-cfg="capacity"></dd></div>
           <div class="fact" data-needs="ladiesSection"><dt>Ladies' section</dt><dd data-cfg="ladiesSection"></dd></div>
           <div class="fact"><dt>Lift</dt><dd>Elders don't need the stairs.</dd></div>
-          <div class="fact"><dt>Air conditioning</dt><dd>Comfortable in summer and winter.</dd></div>
+          <div class="fact"><dt>Air conditioning</dt><dd>Cool through a summer function.</dd></div>
           <div class="fact" data-needs="generator"><dt>Generator backup</dt><dd data-cfg="generator"></dd></div>
           <div class="fact" data-needs="bridalRoom"><dt>Bridal room</dt><dd data-cfg="bridalRoom"></dd></div>
           <div class="fact"><dt>Wheelchair access</dt><dd>Step-free entrance and an accessible washroom.</dd></div>
@@ -553,8 +618,7 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
           <div class="fact"><dt>Stage and decor</dt><dd>Floral stages and entrance arches, as in the photos.</dd></div>
         </dl>
       </div>
-      <aside class="words rise">
-        <img src="/magnum-banquet-hall/img/stage.webp" width="720" height="540" loading="lazy" decoding="async" alt="">
+      <aside class="words">
         <div class="inner">
           <h3>What guests write</h3>
           <blockquote><p>“Their interior is captivating.”</p><cite>Google review</cite></blockquote>
@@ -568,10 +632,9 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
   <section id="visit">
     <div class="wrap two">
       <div>
-        <div class="head rise">
+        <div class="head">
           <h2>Good to know before you book</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        </div>
+                  </div>
         <ul class="know">
           <li><svg aria-hidden="true"><use href="#i-diamond"/></svg><span><strong>Functions finish by 10 pm.</strong> That's Punjab law for every hall, so plan the rukhsati before then.</span></li>
           <li><svg aria-hidden="true"><use href="#i-diamond"/></svg><span><strong>Wedding menus are one-dish.</strong> That's Punjab law too, and every menu here follows it.</span></li>
@@ -583,11 +646,10 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
         </ul>
       </div>
       <div>
-        <div class="head rise">
+        <div class="head">
           <h2>Finding the hall</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-        </div>
-        <div class="find rise">
+                  </div>
+        <div class="find">
           <div class="find-top">
             <img src="/magnum-banquet-hall/img/front-night.webp" width="720" height="1600" loading="lazy" decoding="async" alt="The lit-up front of Magnum Banquet Hall at night">
             <p><b>Look for the red MAGNUM sign</b>The front is lit with string lights in the evening, so it's easy to spot from Bostan Khan Road.</p>
@@ -628,8 +690,7 @@ footer .fine{grid-column:1 / -1;border-top:1px solid rgba(214,166,74,.18);paddin
       <div>
         <div class="head" style="margin-bottom:0">
           <h2>For Magnum's owner</h2>
-          <div class="rule" aria-hidden="true"><svg><use href="#i-diamond"/></svg></div>
-          <p>Abdul Qudoos made this preview to show what Magnum's own website could look like. The photos and details come from your Google listing. The menus are samples. To make it live, it needs:</p>
+                    <p>Abdul Qudoos made this preview to show what Magnum's own website could look like. The photos and details come from your Google listing. The menus are samples. To make it live, it needs:</p>
         </div>
         <ul>
           <li><svg aria-hidden="true"><use href="#i-diamond"/></svg><span>Your own photos of the hall, or a one-hour shoot there.</span></li>
@@ -782,38 +843,48 @@ function updateMessage() {
 }
 [dateInput, slotSel, fnSel].forEach(el => { el.addEventListener("input", updateMessage); el.addEventListener("change", updateMessage); });
 
-/* ---------- guests: shared by the date bar and the menus ---------- */
+/* ---------- guests and menus ---------- */
 const range = $("guestRange"), out = $("guestOut");
 const clampGuests = n => Math.min(2000, Math.max(25, Math.round(n / 25) * 25 || 25));
 const rupees = n => "Rs " + Math.round(n).toLocaleString("en-IN");
 const lakh = n => n >= 1e7 ? "Rs " + (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " crore"
                 : n >= 1e5 ? "Rs " + (n / 1e5).toFixed(2).replace(/\.?0+$/, "") + " lakh" : rupees(n);
 
-const list = $("menuList");
-list.innerHTML = CONFIG.menus.map((m, i) => `
-  <article class="menu rise" style="--d:${i * 0.1}s">
-    <h3>${m.name}</h3>
-    <p class="for">${m.for}</p>
-    <p class="price">${rupees(m.price)}</p>
-    <p class="per">per head, plus tax</p>
-    <ul>${m.items.map(it => `<li>${it}</li>`).join("")}</ul>
-    <div class="est">
-      <p><b data-est="${i}"></b><br>for <span data-n></span> guests, plus tax</p>
-      <a class="ask" data-ask="${i}" target="_blank" rel="noopener">Ask about this menu</a>
-    </div>
-  </article>`).join("");
+state.menu = 1;
+const tabs = $("tabs"), panel = $("menuPanel");
+tabs.innerHTML = CONFIG.menus.map((m, i) =>
+  `<button class="tab" type="button" role="tab" id="tab${i}" aria-controls="menuPanel"><b>${m.name}</b><span>${rupees(m.price)}</span></button>`).join("");
+const tabBtns = [...tabs.children];
+function renderMenu(animate) {
+  const m = CONFIG.menus[state.menu];
+  tabBtns.forEach((b, i) => { b.setAttribute("aria-selected", i === state.menu); b.tabIndex = i === state.menu ? 0 : -1; });
+  panel.setAttribute("aria-labelledby", "tab" + state.menu);
+  panel.innerHTML = `<p class="mc-title">${m.name}</p><p class="mc-for">${m.for}</p>
+    <ul class="mc-items">${m.items.map(it => `<li>${it}</li>`).join("")}</ul>
+    <p class="mc-price">${rupees(m.price)} per head<small>plus tax</small></p>`;
+  if (animate && !still) { panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); }
+  $("tMenu").textContent = m.name;
+}
+function pickMenu(i) { state.menu = (i + tabBtns.length) % tabBtns.length; renderMenu(true); updateTotal(); }
+tabBtns.forEach((b, i) => b.addEventListener("click", () => pickMenu(i)));
+tabs.addEventListener("keydown", e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!k) return;
+  e.preventDefault(); pickMenu(state.menu + k); tabBtns[state.menu].focus();
+});
 
-const shown = CONFIG.menus.map(m => m.price * state.guests);
-let raf;
-function animateTotals() {
+let shownTotal = 0, raf;
+function updateTotal() {
+  const to = CONFIG.menus[state.menu].price * state.guests, from = shownTotal, t0 = performance.now(), dur = still || !from ? 0 : 450;
   cancelAnimationFrame(raf);
-  const from = shown.slice(), to = CONFIG.menus.map(m => m.price * state.guests), t0 = performance.now(), dur = still ? 0 : 450;
   const step = now => {
     const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
-    list.querySelectorAll("[data-est]").forEach(el => { const i = +el.dataset.est; shown[i] = from[i] + (to[i] - from[i]) * e; el.textContent = lakh(shown[i]); });
+    shownTotal = from + (to - from) * e; $("total").textContent = lakh(shownTotal);
     if (k < 1) raf = requestAnimationFrame(step);
   };
   if (dur) raf = requestAnimationFrame(step); else step(t0);
+  $("tGuests").textContent = state.guests;
+  $("askMenu").href = wa(CONFIG.whatsapp, "Assalam o Alaikum. Please share the details of the " + CONFIG.menus[state.menu].name + " menu for about " + state.guests + " guests.");
 }
 function setGuests(n, from) {
   state.guests = clampGuests(n);
@@ -822,16 +893,13 @@ function setGuests(n, from) {
   if (from !== "range") range.value = r;
   range.style.setProperty("--fill", ((r - 100) / 700 * 100) + "%");
   out.value = state.guests; out.textContent = state.guests;
-  list.querySelectorAll("[data-n]").forEach(el => { el.textContent = state.guests; });
-  list.querySelectorAll("[data-ask]").forEach(el => {
-    el.href = wa(CONFIG.whatsapp, "Assalam o Alaikum. Please share the details of the " + CONFIG.menus[el.dataset.ask].name + " menu for about " + state.guests + " guests.");
-  });
-  animateTotals();
+  updateTotal();
   updateMessage();
 }
 guestInput.addEventListener("input", () => { if (guestInput.value !== "") setGuests(Number(guestInput.value), "input"); });
 guestInput.addEventListener("blur", () => setGuests(Number(guestInput.value) || 300));
 range.addEventListener("input", () => setGuests(Number(range.value), "range"));
+renderMenu(false);
 setGuests(300);
 
 $("toBar").addEventListener("click", e => {
@@ -858,7 +926,7 @@ lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") showPhoto(cur - 1); if (e.key === "ArrowRight") showPhoto(cur + 1); });
 
 /* ---------- phone chat simulation ---------- */
-const seq = [["m1", 500], ["t1", 900], ["m2", 1600, "t1"], ["m3", 1400], ["t2", 800], ["m4", 1600, "t2"]];
+const seq = [["m1", 500], ["t1", 900], ["m2", 1600, "t1"], ["m3", 1400], ["t2", 800], ["m4", 1500, "t2"], ["m5", 1000]];
 let timers = [];
 function playChat() {
   timers.forEach(clearTimeout); timers = [];
@@ -887,6 +955,20 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll(".rise, .reveal-photo").forEach(el => io.observe(el));
 io.observe($("phone"));
+
+/* the ceiling panorama slides sideways as you scroll past it */
+const band = $("band"), bandImg = band.querySelector("img");
+let bandOn = false, bandTick = false;
+function moveBand() {
+  bandTick = false;
+  const r = band.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+  bandImg.style.setProperty("--px", (-p * (bandImg.offsetWidth - band.offsetWidth)).toFixed(1) + "px");
+}
+if (!still) {
+  new IntersectionObserver(([en]) => { bandOn = en.isIntersecting; if (bandOn) moveBand(); }).observe(band);
+  addEventListener("scroll", () => { if (bandOn && !bandTick) { bandTick = true; requestAnimationFrame(moveBand); } }, { passive: true });
+}
 
 /* sticky bar appears once the date bar has scrolled away */
 const dock = $("dock");
