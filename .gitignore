@@ -1,0 +1,9 @@
+# Private prospect data never goes to GitHub
+outreach/**/private/
+*.local.*
+
+# Vercel and OS files
+.vercel
+.DS_Store
+Thumbs.db
+desktop.ini

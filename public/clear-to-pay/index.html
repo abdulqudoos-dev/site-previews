@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear to Pay</title>
+<meta name="description" content="Every sub's insurance and license checked before you pay them, with an audit pack ready for your workers' comp audit. For California contractors.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffd21f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clear to Pay: every sub checked before you pay them">
+<meta property="og:description" content="Sub insurance certificates, CSLB license and workers' comp checks before every bill run, plus an audit pack for your workers' comp audit. For California contractors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%23ffd21f'/%3E%3Cpath d='M8 15.5l4.5 4.5L22 10' fill='none' stroke='%2317181a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion page for working contractors: plain, specific, sturdy
+   IDEA the weekly pay-run sheet on a clipboard, each sub stamped before the check goes out
+   PICTURE a full-width sample pay-run sheet with rubber stamps: blue "Clear to pay", red "Hold"
+   COLOUR hi-vis yellow fields, black ink, white paper, stamp red and stamp blue
+   TYPE Barlow Condensed (California highway-sign lineage) for display, Barlow for text
+   LAYOUT laptop: headline across the top, sub-copy and button beside it, sheet full width below; phone: headline, button, sheet stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141517);--ink:light-dark(#17181a,#ecebe6);--soft:light-dark(#46474b,#b8b7b1);--rule:light-dark(#cdc7b4,#3b3d42);--tint:light-dark(#f5f3ec,#1c1e21);--red:light-dark(#b8281d,#ff8a7f);--blue:light-dark(#1f4fbf,#93b0ff);--hv:#ffd21f;--hvink:#17181a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5.4vw,62px)}
+h2{font-size:clamp(32px,3.6vw,46px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hv{background:var(--hv);color:var(--hvink)}
+.lead{font-size:19px;max-width:60ch}
+.muted{color:var(--soft)}
+.small{font-size:15px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:6px;background:var(--ink);color:var(--bg);font:600 18px/1.2 Barlow,sans-serif;text-decoration:none;text-align:center;border:2px solid var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.hv .btn{background:#17181a;color:#ffd21f;border-color:#17181a}
+.btn.ghost{background:transparent;color:inherit}
+.hv .btn.ghost{background:transparent;color:#17181a}
+.setup{background:#17181a;color:#fff;font-size:15px;padding:10px max(5vw,16px)}
+.setup b{color:#ffd21f}
+.nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 40px}
+.brand{display:flex;align-items:center;gap:10px;font:700 26px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.brand svg{flex:none}
+.nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:start;max-width:1240px;margin:0 auto 36px}
+.top h1{grid-column:1/-1}
+.top .lead{margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fit{font-size:15px;margin-top:14px;max-width:46ch}
+.sheet{background:#fff;color:#17181a;border:2px solid #17181a;border-radius:6px;max-width:1240px;margin:0 auto;box-shadow:8px 8px 0 #17181a}
+.sheet-head{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;padding:14px 20px;border-bottom:2px solid #17181a}
+.sheet-head b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.sheet-head span{font-size:15px;color:#46474b}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-weight:600;text-align:left;font-size:15px;color:#46474b;padding:10px 20px;border-bottom:1px solid #cdc7b4}
+td{padding:14px 20px;border-bottom:1px solid #cdc7b4;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+td b{display:block;font-weight:600}
+td small{display:block;color:#46474b;font-size:14px}
+.bad{color:#b8281d;font-weight:600}
+.pay{width:220px}
+.stamp{display:inline-block;padding:3px 10px 1px;border:3px solid currentColor;border-radius:5px;font:700 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;transform:rotate(-4deg);animation:thunk .32s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--d,0) * 140ms + 350ms)}
+.stamp.ok{color:#1f4fbf}
+.stamp.hold{color:#b8281d;transform:rotate(3deg);animation-name:thunk2}
+.why{display:block;font-size:14px;color:#46474b;margin-top:6px}
+.sample{font-size:14px;color:#46474b;padding:10px 20px;border-top:1px solid #cdc7b4;margin:0}
+@keyframes thunk{from{opacity:0;transform:rotate(-4deg) scale(1.7)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes thunk2{from{opacity:0;transform:rotate(3deg) scale(1.7)}to{opacity:1;transform:rotate(3deg) scale(1)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;max-width:1240px;margin:0 auto;align-items:start}
+.two h2{margin-bottom:18px}
+.math{border:2px solid var(--ink);border-radius:6px}
+.math h3{padding:14px 20px;border-bottom:2px solid var(--ink);font-size:22px}
+.math ol{list-style:none;margin:0;padding:0}
+.math li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.math li:last-child{border-bottom:0}
+.math li span{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.math .result{background:var(--tint)}
+.sec-head{max-width:1240px;margin:0 auto 28px}
+.sec-head p{max-width:62ch;margin-top:12px}
+.steps{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{border-top:3px solid var(--ink);padding-top:14px}
+.steps .n{font:700 44px/1 "Barlow Condensed",sans-serif;display:block;margin-bottom:8px}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:16px;margin:0}
+.gets{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.gets li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.gets h3{font-size:22px;margin-bottom:4px}
+.gets p{margin:0;font-size:16px}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto}
+.ticket{border:2px solid var(--ink);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.ticket .price{font:700 clamp(44px,5vw,56px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.ticket .price small{font:500 18px/1 Barlow,sans-serif;color:var(--soft);margin-left:6px}
+.ticket .terms{font-weight:600}
+.ticket ul{margin:10px 0 18px;padding-left:20px}
+.ticket li{margin-bottom:6px}
+.ticket .btn{margin-top:auto}
+.ticket .after{font-size:15px;color:var(--soft);margin:10px 0 0}
+.paylink{font-size:15px;margin:6px 0 0}
+.partners{background:var(--tint)}
+.partners .two{align-items:center}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;max-width:1240px;margin:0 auto}
+.faq div{padding:18px 0;border-top:1px solid var(--rule)}
+.faq h3{font-size:22px;margin-bottom:6px}
+.faq p{margin:0;font-size:16px}
+.book .two{align-items:center}
+.book ul{margin:0 0 20px;padding-left:20px}
+.book li{margin-bottom:6px}
+.contact p{margin:0 0 8px}
+.contact .btn{margin-bottom:18px;font-size:20px;min-height:56px;width:100%;max-width:420px}
+footer{border-top:2px solid var(--ink)}
+footer .two{font-size:15px}
+footer .brand{font-size:22px;margin-bottom:10px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pay{width:auto}}
+@media(max-width:720px){.two,.tickets,.faq,.gets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.nav{margin-bottom:28px}.nav .btn{display:none}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-bottom:1px solid #cdc7b4}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right}.stack td::before{content:attr(data-l);color:#46474b;text-align:left;flex:none}.stack td.who{display:block;text-align:left;padding-bottom:6px}.stack td.who::before{content:none}.stack td.pay{align-items:center}.why{text-align:right}.sheet-head{padding:12px 16px}.sample{padding:10px 16px}.sheet{box-shadow:5px 5px 0 #17181a}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}.btn:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="setup" class="setup" hidden></div>
+
+<header class="band hv">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" id="top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="4" fill="none" stroke="#17181a" stroke-width="3"/><path d="M8 15.5l4.5 4.5L22 10" fill="none" stroke="#17181a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-cfg="businessName">Clear to Pay</span>
+    </a>
+    <a class="btn" href="#book" data-cfg-href="bookingUrl">Book a 15-minute call</a>
+  </nav>
+
+  <div class="top">
+    <h1>Every sub's insurance and license checked before you pay them.</h1>
+    <p class="lead">We collect your subs' renewed certificates, check each sub against California's CSLB license and workers' comp records, and tell you who is clear to pay before every bill run. When your workers' comp audit comes, the proof is already in one pack.</p>
+    <div>
+      <div class="ctas">
+        <a class="btn" href="#book" data-cfg-href="bookingUrl">Book a 15-minute audit check</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fit">For California remodelers and contractors who pay subs from QuickBooks Online. Done for you by a person, at a founding price.</p>
+    </div>
+  </div>
+
+  <div class="sheet" role="figure" aria-label="Sample pay-run sheet">
+    <div class="sheet-head"><b>Pay run for the week of Jan 11, 2027</b><span>CSLB records checked Jan 8</span></div>
+    <table class="stack">
+      <thead><tr><th scope="col">Sub</th><th scope="col">Liability certificate</th><th scope="col">Workers' comp</th><th scope="col">CSLB license</th><th scope="col" class="pay">Pay this week?</th></tr></thead>
+      <tbody>
+        <tr><td class="who"><b>Delgado Framing</b><small>Framing</small></td><td data-l="Liability">Renewed to 1/1/28</td><td data-l="Workers' comp">On record to 1/1/28</td><td data-l="License">Active</td><td class="pay" data-l="Pay?"><span class="stamp ok" style="--d:0">Clear to pay</span></td></tr>
+        <tr><td class="who"><b>Ruiz Drywall</b><small>Drywall</small></td><td data-l="Liability"><span class="bad">Expired 1/1/27</span></td><td data-l="Workers' comp">On record to 6/30/27</td><td data-l="License">Active</td><td class="pay" data-l="Pay?"><div><span class="stamp hold" style="--d:1">Hold</span><span class="why">Renewal requested from their agent 1/5</span></div></td></tr>
+        <tr><td class="who"><b>Northpoint Electric</b><small>Electrical</small></td><td data-l="Liability">To 4/1/27</td><td data-l="Workers' comp">On record to 4/1/27</td><td data-l="License">Active</td><td class="pay" data-l="Pay?"><span class="stamp ok" style="--d:2">Clear to pay</span></td></tr>
+        <tr><td class="who"><b>Bayline Plumbing</b><small>Plumbing</small></td><td data-l="Liability">To 9/30/27</td><td data-l="Workers' comp"><span class="bad">None on record</span></td><td data-l="License">Active</td><td class="pay" data-l="Pay?"><div><span class="stamp hold" style="--d:3">Hold</span><span class="why">Crew was on your job. Ask before paying</span></div></td></tr>
+        <tr><td class="who"><b>Summit Roofing</b><small>Roofing</small></td><td data-l="Liability">Renewed to 1/1/28</td><td data-l="Workers' comp">On record to 1/1/28</td><td data-l="License">Active</td><td class="pay" data-l="Pay?"><span class="stamp ok" style="--d:4">Clear to pay</span></td></tr>
+      </tbody>
+    </table>
+    <p class="sample">Sample sheet with made-up subs. You get one like it before every bill run.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="problem">
+    <div class="two">
+      <div>
+        <h2>Your audit can bill an uninsured sub as your own payroll</h2>
+        <p>At your workers' comp audit, the auditor asks for a valid certificate for every sub you paid. If you can't show one that covers the dates they worked, what you paid that sub can be counted as your payroll, and you're charged premium on it.</p>
+        <p>Many policies renew around January 1, so the certificates in your file go stale right when the new year's bills start. Small contractors have been billed about $8,000 to $10,000 after a single audit year.</p>
+        <p>In California there's more at stake. Hiring an unlicensed sub can lead to CSLB discipline, and you can be treated as the employer of that sub's workers.</p>
+      </div>
+      <div class="math">
+        <h3>How the audit math works, with an example</h3>
+        <ol>
+          <li><span>1</span><div>You paid Ruiz Drywall $40,000 during your policy year.</div></li>
+          <li><span>2</span><div>The liability certificate in your file expired January 1, and nobody asked for the renewal.</div></li>
+          <li><span>3</span><div>The auditor can't confirm Ruiz was covered for those dates.</div></li>
+          <li class="result"><span>4</span><div><b>The $40,000 can be added to your payroll, and you pay premium on it at your own rate.</b></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" style="padding-top:0">
+    <div class="sec-head">
+      <h2>Four steps, done for you before every bill run</h2>
+      <p class="muted">You don't learn new software. You send one list, and we do the chasing and checking.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Send your sub list</h3><p>Export your vendor list from QuickBooks Online, or send a spreadsheet with your subs and their emails.</p></li>
+      <li><span class="n">2</span><h3>We collect the certificates</h3><p>We ask each sub and their insurance agent for current certificates, and follow up until they arrive.</p></li>
+      <li><span class="n">3</span><h3>We check the state's records</h3><p>Each sub's CSLB license status and workers' comp record, noted with the date we checked.</p></li>
+      <li><span class="n">4</span><h3>You get a clear list</h3><p>Before your bill run: who's clear to pay and who to hold, and why. Before your audit: the coverage pack.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="get" style="padding-top:0">
+    <div class="sec-head"><h2>What lands in your inbox</h2></div>
+    <ul class="gets">
+      <li><h3>A pay-run sheet every week</h3><p>Clear to pay or hold for each sub, with the reason, before you cut checks.</p></li>
+      <li><h3>Current certificates on file</h3><p>Renewals collected from subs and their agents as January policies roll over.</p></li>
+      <li><h3>State record checks</h3><p>CSLB license and workers' comp status for every sub, with the date checked.</p></li>
+      <li><h3>An audit-ready coverage pack</h3><p>For each sub: what you paid and when, next to the certificate dates that covered it.</p></li>
+    </ul>
+  </section>
+
+  <section class="band" id="pricing" style="padding-top:0">
+    <div class="sec-head">
+      <h2>Two ways to start. Both begin with a 15-minute call.</h2>
+      <p class="muted">No payment on this page. If it's a fit, we send a payment link after the call.</p>
+    </div>
+    <div class="tickets">
+      <div class="ticket">
+        <h3>Founding plan</h3>
+        <div class="price">$49<small>a month</small></div>
+        <p class="terms">First 3 months paid up front: $147</p>
+        <ul>
+          <li>Weekly pay-run sheet before your bill run</li>
+          <li>Certificate chasing with subs and their agents</li>
+          <li>CSLB license and workers' comp checks</li>
+          <li>Coverage pack ready for your audit</li>
+          <li>Up to 40 subs. More than that, we'll quote on the call</li>
+        </ul>
+        <a class="btn" href="#book" data-cfg-href="bookingUrl">Book a 15-minute call</a>
+        <p class="after">Full refund within 30 days if you're not happy.</p>
+        <p class="paylink" data-needs="stripeFoundingUrl" hidden>Already had your call? <a href="#book" data-cfg-href="stripeFoundingUrl">Pay $147 for the founding plan</a></p>
+      </div>
+      <div class="ticket">
+        <h3>Audit pack</h3>
+        <div class="price">$249<small>one time</small></div>
+        <p class="terms">For an audit that's coming up now</p>
+        <ul>
+          <li>Certificates gathered for your policy year</li>
+          <li>CSLB license and workers' comp record for each sub</li>
+          <li>Coverage-by-date pack to hand your auditor</li>
+          <li>A list of the gaps, so you can fix them first</li>
+        </ul>
+        <a class="btn" href="#book" data-cfg-href="bookingUrl">Book a 15-minute call</a>
+        <p class="after">Tell us your audit date on the call. Full refund within 30 days if you're not happy.</p>
+        <p class="paylink" data-needs="stripeAuditPackUrl" hidden>Already had your call? <a href="#book" data-cfg-href="stripeAuditPackUrl">Pay $249 for the audit pack</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band partners" id="partners">
+    <div class="two">
+      <div>
+        <h2>Insurance agents and bookkeepers: your clients' audits land on your desk too</h2>
+      </div>
+      <div>
+        <p>When a contractor client gets billed for an uninsured sub, you hear about it. We chase sub certificates and check state records for your contractor clients, so the file is complete before the auditor asks.</p>
+        <a class="btn" href="#book" data-cfg-href="bookingUrl">Book a call about your clients</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="sec-head"><h2>Questions contractors ask</h2></div>
+    <div class="faq">
+      <div><h3>What do I need to send you?</h3><p>Your sub list from QuickBooks Online or a spreadsheet, with names and emails, and the day you usually pay bills. For the audit pack, add a report of what you paid each vendor during the policy year.</p></div>
+      <div><h3>Why not just keep a spreadsheet?</h3><p>Many contractors do. The hard part isn't the spreadsheet. It's chasing every sub for January renewals and checking the state's records before each bill run. That's the part we do.</p></div>
+      <div><h3>What if a sub won't send a certificate?</h3><p>We ask the sub and their insurance agent and keep following up. Until it arrives, the sub stays on your hold list with the reason. You decide whether to pay.</p></div>
+      <div><h3>Is this only for California?</h3><p>For now, yes. The license and workers' comp checks use California's CSLB records. If you work in another state, tell us on the call.</p></div>
+      <div><h3>Is this insurance or legal advice?</h3><p>No. We collect documents, check public records and report what we find. Your insurer, broker and auditor make the calls on coverage.</p></div>
+      <div><h3>What if it isn't worth it?</h3><p>You get a full refund within 30 days. Just tell us.</p></div>
+    </div>
+  </section>
+
+  <section class="band hv book" id="book">
+    <div class="two">
+      <div>
+        <h2>Book a 15-minute audit check</h2>
+        <p class="lead" style="margin-top:14px">A short call to see whether this saves you money before your next audit. No pitch deck.</p>
+        <ul>
+          <li>How you track sub certificates today</li>
+          <li>When your workers' comp audit usually lands</li>
+          <li>Which option fits, if either does</li>
+        </ul>
+      </div>
+      <div class="contact">
+        <a class="btn" href="#book" data-cfg-href="bookingUrl" data-needs="bookingUrl" hidden>Pick a time for your call</a>
+        <p data-needs="founderName" hidden>You'll talk to <b data-cfg="founderName"></b>, who runs every check.</p>
+        <p data-needs="whatsapp" hidden>Prefer to text? WhatsApp <a href="#book" data-cfg-href="whatsapp" data-cfg="whatsapp"></a></p>
+        <p data-needs="email" hidden>Email <a href="#book" data-cfg-href="email" data-cfg="email"></a></p>
+        <p data-needs="website" hidden>More about me: <a href="#book" data-cfg-href="website" data-cfg="website"></a></p>
+        <p id="nocontact" hidden>Your booking link and contact details show here once they're filled in.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="two">
+    <div>
+      <div class="brand"><span data-cfg="businessName">Clear to Pay</span></div>
+      <p class="muted">Sub insurance and license checks for California contractors.</p>
+      <p class="muted" data-needs="founderName" hidden>Run by <a href="https://abdul-qudoos.com" data-cfg-href="website"><span data-cfg="founderName"></span></a>.</p>
+    </div>
+    <div>
+      <p class="muted"><span data-cfg="businessName">Clear to Pay</span> collects documents, checks public records and reports what it finds. It isn't an insurance agency or a law firm and doesn't give insurance or legal advice. Your insurer and auditor make the final call on coverage.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // Everything you might change lives here. A value that still starts with REPLACE stays hidden on the page.
+  const CONFIG = {
+    businessName: "Clear to Pay",
+    founderName: "Abdul Qudoos",
+    bookingUrl: "https://cal.com/abdul-qudoos-z2g9tg",
+    whatsapp: "+92 316 1980294",
+    website: "https://abdul-qudoos.com",
+    email: "REPLACE (optional) with a business email",
+    stripeFoundingUrl: "REPLACE (optional) with your Stripe payment link for $147",
+    stripeAuditPackUrl: "REPLACE (optional) with your Stripe payment link for $249"
+  };
+  const WHATSAPP_TEXT = "Hi Abdul, I saw Clear to Pay and want to book a 15-minute audit check.";
+  const REQUIRED = ["businessName", "bookingUrl"];
+  const LABELS = {businessName: "business name", bookingUrl: "booking link"};
+  const isSet = v => typeof v === "string" && v.trim() !== "" && !/^REPLACE/i.test(v.trim());
+  const hrefFor = (key, v) =>
+    key === "email" ? "mailto:" + v :
+    key === "whatsapp" ? "https://wa.me/" + v.replace(/\D/g, "") + "?text=" + encodeURIComponent(WHATSAPP_TEXT) :
+    v;
+  const textFor = (key, v) => key === "website" ? v.replace(/^https?:\/\//, "").replace(/\/$/, "") : v;
+
+  document.querySelectorAll("[data-cfg]").forEach(el => {
+    const key = el.dataset.cfg, v = CONFIG[key];
+    if (isSet(v)) el.textContent = textFor(key, v.trim());
+  });
+  document.querySelectorAll("[data-cfg-href]").forEach(el => {
+    const key = el.dataset.cfgHref, v = CONFIG[key];
+    if (isSet(v)) el.href = hrefFor(key, v.trim());
+  });
+  document.querySelectorAll("[data-needs]").forEach(el => {
+    el.hidden = !isSet(CONFIG[el.dataset.needs]);
+  });
+  if (isSet(CONFIG.businessName)) document.title = CONFIG.businessName;
+  document.getElementById("nocontact").hidden = ["bookingUrl", "whatsapp", "email"].some(k => isSet(CONFIG[k]));
+
+  const missing = REQUIRED.filter(k => !isSet(CONFIG[k]));
+  const bar = document.getElementById("setup");
+  if (missing.length) {
+    const b = document.createElement("b");
+    b.textContent = "Before you share this page: ";
+    bar.append(b, "fill in " + missing.map(k => LABELS[k]).join(", ") + " in CONFIG at the top of the script.");
+    bar.hidden = false;
+  }
+}
+</script>
+</body>
+</html>
