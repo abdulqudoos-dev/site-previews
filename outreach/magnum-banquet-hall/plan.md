@@ -170,3 +170,13 @@ Exact copy, menu item lists, illustration details, spacing and animation timing,
 4. Generator backup, bridal room, and AC on the ladies' side.
 5. Advance, refund terms and slot times.
 6. Photos: their own, or a one-hour shoot. Fix the stained furniture first; one review mentions it.
+
+## 11. v4 premium redesign (supersedes the look in section 7)
+
+Built from the full redesign brief. The facts rules above still hold.
+
+- **Look:** warm ivory and champagne, espresso and burgundy sections, restrained gold. Bodoni Moda for headings, Jost for text, Noto Nastaliq Urdu for the function names.
+- **Order:** hero ("Some moments deserve a grand setting."), the venue, a ceiling band, celebrations (Mehndi, Baraat, Walima, Aqiqa and Milad), gallery, dining, facilities, guests' Google reviews, the date form, location, a note for the owner, footer.
+- **Booking:** the form builds a WhatsApp message to the hall's number and shows it in a phone preview as you type. Past dates and malformed phone numbers are blocked.
+- **No made-up facts:** no prices, capacity or extra facilities. Those stay hidden until they are set in `CONFIG`.
+- **Motion:** plain CSS and JS, no libraries: a hero entrance, photo reveals and a slow parallax band. All of it is switched off when the visitor's device asks for reduced motion.

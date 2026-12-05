@@ -1,10 +1,10 @@
 # Magnum Banquet Hall
 
-- **Preview link:** https://site-previews-two.vercel.app/magnum-banquet-hall (live once pushed)
+- **Preview link:** https://site-previews-two.vercel.app/magnum-banquet-hall (v3 is live; v4 is committed but not pushed)
 - **Page file:** `public/magnum-banquet-hall/index.html`
 - **Who it's for:** Magnum Banquet Hall, a wedding and event hall on Bostan Khan Road, Chaklala Scheme 3, Rawalpindi. The owner isn't named publicly.
 - **What I'm offering:** a website like this preview, plus claiming and cleaning up their Google listing so the site and their reviews link up
-- **Status:** page redesigned (v2), not pushed, not sent
+- **Status:** v3 live; v4 premium redesign committed locally, not pushed, not sent
 
 ## Why this business
 
@@ -16,9 +16,9 @@ The lead first came in as "Magnum Hotel". There's no hotel by that name in Schem
 ## Before sending
 
 - The page's Call and WhatsApp buttons go to the hall's real number from Google, so don't send test messages from it.
-- The page uses five photos from the hall's Google listing, credited on the page as "used for this preview only". Swap them for the owner's own photos before it goes live.
+- Every photo on the page is of the hall itself, taken from its Google listing and labelled that way on the page. Some are crops of guest photos, and the Aqiqa tile is low resolution. Swap them all for the owner's own photos before it goes live.
 - The page shows no Google rating (4.3 reads as low). It quotes two real reviews instead.
-- The menus are samples, and the page says so. Capacity, generator, bridal room, ladies' section and booking terms stay hidden until the owner gives them (`CONFIG` in the page).
+- The menus are samples, and the page says so. No prices are shown ("Per-head rate on request"); the cost estimator stays hidden until every menu has a real price in `CONFIG`. Capacity, generator, bridal room, ladies' section and booking terms stay hidden until the owner gives them (`CONFIG` in the page).
 
 ## Message
 
@@ -31,5 +31,7 @@ Not drafted yet.
 | 2026-12-05 | Researched the hall and the local market, wrote the plan, built the page |
 | 2026-12-05 | Redesigned after feedback: their photos, opening doors, short date bar, WhatsApp chat demo, no rating |
 | 2026-12-05 | v3: dropped the pillar photo, aisle-led "why" section, ceiling panorama, tabbed menu card, realistic phone mockup |
+| 2026-12-05 | v3 pushed live |
+| 2026-12-05 | v4 premium redesign from the full brief: ivory, burgundy and gold palette, Bodoni Moda and Jost, new hero, celebration photo tiles, 7-photo gallery with lightbox, date form with WhatsApp preview, map section. Tested at 1440, 1280, 768, 390 and 360px. Not pushed |
 
 Private details (phone numbers, emails, call notes) go in `private/` next to this file. That folder is never committed.
